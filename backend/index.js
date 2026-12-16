@@ -11,7 +11,11 @@ dns.setServers(["8.8.8.8", "1.1.1.1"])
 
 
 
-app.use(cors())
+app.use(cors({
+    origin: "http://localhost:3000",
+    methods: ["GET", "POST"],
+    allowedHeaders: ["Content-Type"]
+}))
 app.use(express.json());
 
 mongoose.connect("mongodb+srv://raj:12345@cluster0.hskenjc.mongodb.net/passkey").then(function(){
